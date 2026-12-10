@@ -15,13 +15,11 @@ export const Process = () => (
       </Reveal>
       <div className="relative mt-12 grid gap-6 md:mt-16 md:grid-cols-3">
         {STEPS.map((s, i) => (
-          <div key={s.t} className="relative max-md:!mt-0" style={{ marginTop: `${i * 32}px` }}>
-            <span aria-hidden="true"
-              className={`absolute -inset-1 rounded-xl border-2 ${i === 1 ? "rotate-[1deg] border-bv-blue" : "rotate-[-1deg] border-bv-orange"} transition-transform duration-500`} />
+          <div key={s.t} className="relative h-full">
             <motion.div data-testid={`process-step-${i + 1}`}
               initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }}
               transition={{ duration: 0.8, delay: i * 0.15, ease }}
-              className="relative rounded-xl border border-bv-line bg-white p-7">
+              className={`relative h-full rounded-xl border-2 bg-white p-7 ${i === 1 ? "border-bv-blue" : "border-bv-orange"}`}>
               <div className="flex items-end gap-1.5">
                 {[0, 1, 2].map((b) => (
                   <span key={b} className={`w-2.5 rounded-sm ${b <= i ? (b === i ? "bg-bv-orange" : "bg-bv-navy") : "bg-bv-line"}`} style={{ height: 10 + b * 10 }} />

@@ -44,7 +44,7 @@ export const Hero = () => {
   };
 
   return (
-    <section className="dark hero-section relative isolate overflow-hidden bg-bv-navy pb-0 pt-10 lg:pt-16 text-white" data-testid="hero-section">
+    <section className="dark hero-section relative isolate overflow-hidden bg-bv-navy py-12 lg:py-16 text-white" data-testid="hero-section">
       <video className="hero-background-video" autoPlay muted loop playsInline aria-hidden="true" tabIndex="-1">
         <source src="/videos/7581172-hd_1920_1080_30fps.mp4" type="video/mp4" />
       </video>
@@ -77,7 +77,7 @@ export const Hero = () => {
           </motion.div>
         </div>
 
-        <div className="relative mt-6 lg:col-span-5 lg:self-end">
+        <div className="relative mt-6 lg:col-span-5 lg:mt-0">
           <motion.div
             className="hero-contact-card relative rounded-2xl border border-white/60 bg-white p-5 shadow-[0_28px_70px_-24px_rgba(10,31,68,.6)] sm:p-7"
             initial={reduceMotion ? false : { opacity: 0, y: 48 }}

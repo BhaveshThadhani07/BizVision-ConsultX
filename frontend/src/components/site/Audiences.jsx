@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Check } from "lucide-react";
-import { ease } from "./primitives";
+import { BookButton, ease } from "./primitives";
 import { AUDIENCES } from "./data";
 
 export const Audiences = () => {
@@ -31,7 +31,7 @@ export const Audiences = () => {
               <div className="md:col-span-7">
                 <h3 className="h3">{a.title}</h3>
                 <p className="mt-4 text-[16.5px] text-bv-charcoal">{a.text}</p>
-                <a href="#consultation" className="link-t mt-7 inline-block py-2">Talk to a CA about this</a>
+                <BookButton label="Talk to a CA about this" className="mt-7" />
               </div>
               <ul className="space-y-3 md:col-span-5">
                 {a.needs.map((n) => (

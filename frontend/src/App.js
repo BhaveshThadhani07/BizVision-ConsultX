@@ -22,7 +22,7 @@ import { CookieNotice } from "@/components/site/CookieNotice";
 export default function App() {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
-    const lenis = new Lenis({ lerp: 0.09, anchors: { offset: -80 } });
+    const lenis = new Lenis({ lerp: 0.09, anchors: { offset: -64 } });
     let raf;
     const loop = (t) => { lenis.raf(t); raf = requestAnimationFrame(loop); };
     raf = requestAnimationFrame(loop);

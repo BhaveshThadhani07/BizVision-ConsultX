@@ -14,7 +14,7 @@ export const Header = () => {
 
   return (
     <header id="top" className="sticky top-0 z-50 border-b border-bv-line bg-white shadow-[0_8px_24px_-18px_rgba(10,31,68,.45)]">
-      <div className="wrap flex h-[76px] items-center justify-between gap-6">
+      <div className="wrap flex h-[60px] items-center justify-between gap-6">
         <Logo />
         <nav aria-label="Primary" className="hidden items-center gap-8 xl:flex">
           {NAV.map(([l, h]) => (
@@ -30,7 +30,7 @@ export const Header = () => {
           </a>
           <BookButton testId="header-book-btn" label="Book a consultation" />
         </div>
-        <button className="flex h-12 w-12 items-center justify-center rounded-lg border border-bv-line xl:hidden" aria-expanded={open} aria-label="Menu"
+        <button className="flex h-10 w-10 items-center justify-center rounded-lg border border-bv-line xl:hidden" aria-expanded={open} aria-label="Menu"
           data-testid="mobile-menu-toggle" onClick={() => setOpen((v) => !v)}>
           {open ? <X className="h-5 w-5 text-bv-navy" /> : <Menu className="h-5 w-5 text-bv-navy" />}
         </button>

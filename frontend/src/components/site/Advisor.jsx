@@ -26,10 +26,8 @@ export const Advisor = () => (
           <h2 className="h2">You will know the name of the person doing your work.</h2>
         </Reveal>
         <Reveal delay={0.1} className="mt-10 rounded-xl border border-bv-line bg-white p-7 md:p-9">
-          <div className="flex flex-wrap items-baseline justify-between gap-3">
-            <h3 className="h3">CA Kushagra Agarwal</h3>
-            <span className="rounded-full bg-bv-otint px-3 py-1 font-display text-xs font-bold text-bv-otext">Chartered Accountant</span>
-          </div>
+          <h3 className="h3">CA Kushagra Agarwal</h3>
+          <p className="mt-1 font-display text-sm font-bold text-bv-otext">Chartered Accountant</p>
           <p className="mt-1 text-[15px] font-medium text-bv-blue">Founder and lead advisor</p>
           <p className="mt-5 text-[16.5px] text-bv-charcoal">
             Kushagra takes every first conversation personally and stays involved in the key decisions on your file.
