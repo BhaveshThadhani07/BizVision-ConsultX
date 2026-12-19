@@ -1,4 +1,5 @@
 import * as React from "react";
+import { Plus } from "lucide-react";
 
 export const AccordionContext = React.createContext(null);
 
@@ -32,7 +33,7 @@ export const AccordionTrigger = ({ children, className, ...props }) => {
       {...props}
     >
       <span>{children}</span>
-      <span aria-hidden="true" className={`ml-4 transition-transform ${isOpen ? "rotate-45" : ""}`}>+</span>
+      <Plus aria-hidden="true" strokeWidth={1.5} className={`ml-4 h-4 w-4 shrink-0 text-bv-ink3 transition-transform duration-150 ${isOpen ? "rotate-45" : ""}`} />
     </button>
   );
 };

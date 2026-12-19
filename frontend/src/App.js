@@ -1,5 +1,3 @@
-import { useEffect } from "react";
-import Lenis from "lenis";
 import { MessageCircle } from "lucide-react";
 import "@/App.css";
 import { Toaster } from "@/components/ui/sonner";
@@ -20,15 +18,6 @@ import { MobileBar } from "@/components/site/MobileBar";
 import { CookieNotice } from "@/components/site/CookieNotice";
 
 export default function App() {
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
-    const lenis = new Lenis({ lerp: 0.09, anchors: { offset: -64 } });
-    let raf;
-    const loop = (t) => { lenis.raf(t); raf = requestAnimationFrame(loop); };
-    raf = requestAnimationFrame(loop);
-    return () => { cancelAnimationFrame(raf); lenis.destroy(); };
-  }, []);
-
   return (
     <div className="bv-root">
       <a href="#main" className="skip-link">Skip to content</a>
@@ -50,7 +39,7 @@ export default function App() {
       <MobileBar />
       <CookieNotice />
       <a href="https://wa.me/919536301255" target="_blank" rel="noreferrer" className="whatsapp-float" aria-label="Chat with us on WhatsApp" data-testid="floating-whatsapp-btn">
-        <MessageCircle size={25} strokeWidth={2} />
+        <MessageCircle size={20} strokeWidth={1.5} />
         <span>WhatsApp</span>
       </a>
       <Toaster position="top-center" />
