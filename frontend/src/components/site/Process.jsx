@@ -1,5 +1,4 @@
-import { motion } from "framer-motion";
-import { BookButton, Reveal, ease } from "./primitives";
+import { BookButton } from "./primitives";
 
 const STEPS = [
   { t: "A free 30-minute consultation", d: "Speak with CA Kushagra Agarwal. Explain where your business is and what you need. No preparation required." },
@@ -8,33 +7,22 @@ const STEPS = [
 ];
 
 export const Process = () => (
-  <section id="process" className="section border-t border-bv-line" data-testid="process-section">
+  <section id="process" className="section" data-testid="process-section">
     <div className="wrap">
-      <Reveal className="mx-auto max-w-4xl text-center">
-        <h2 className="h2">Three steps.<br />Nothing hidden between them.</h2>
-      </Reveal>
-      <div className="relative mt-12 grid gap-6 md:mt-16 md:grid-cols-3">
+      <h2 className="h2 max-w-[20ch]">Three steps, nothing hidden between them</h2>
+      <ol className="mt-16 grid md:grid-cols-3">
         {STEPS.map((s, i) => (
-          <div key={s.t} className="relative h-full">
-            <motion.div data-testid={`process-step-${i + 1}`}
-              initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }}
-              transition={{ duration: 0.8, delay: i * 0.15, ease }}
-              className={`relative h-full rounded-xl border-2 bg-white p-7 ${i === 1 ? "border-bv-blue" : "border-bv-orange"}`}>
-              <div className="flex items-end gap-1.5">
-                {[0, 1, 2].map((b) => (
-                  <span key={b} className={`w-2.5 rounded-sm ${b <= i ? (b === i ? "bg-bv-orange" : "bg-bv-navy") : "bg-bv-line"}`} style={{ height: 10 + b * 10 }} />
-                ))}
-                <span className="ml-3 font-display text-sm font-bold text-bv-charcoal">Step {i + 1}</span>
-              </div>
-              <h3 className="h3 mt-7">{s.t}</h3>
-              <p className="mt-3 text-[16px] text-bv-charcoal">{s.d}</p>
-            </motion.div>
-          </div>
+          <li key={s.t} data-testid={`process-step-${i + 1}`}
+            className={`border-t border-bv-line py-8 md:pr-8 ${i > 0 ? "md:border-l md:pl-8" : ""}`}>
+            <span className={`stamp ${i === 0 ? "stamp-due" : ""}`}>Step {i + 1}</span>
+            <h3 className="h3 mt-6">{s.t}</h3>
+            <p className="body-2 mt-3">{s.d}</p>
+          </li>
         ))}
-      </div>
-      <div className="mt-14 flex flex-col items-center gap-3 text-center">
+      </ol>
+      <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
         <BookButton testId="process-book-btn" />
-        <a href="#faq" className="link-t px-1 py-2" data-testid="process-faq-link">Read the common questions</a>
+        <a href="#faq" className="link-t self-start py-2 text-[15px] sm:self-auto" data-testid="process-faq-link">Read the common questions</a>
       </div>
     </div>
   </section>
